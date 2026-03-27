@@ -1,0 +1,19 @@
+package Practices;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.Test;
+
+import GenericUtility.BaseClass;
+
+public class PracticeBaseClass extends BaseClass {
+	@Test
+	public void TestMethod() {
+		//WebDriver d;
+		
+		
+		
+	}
+	
+	
+
+}

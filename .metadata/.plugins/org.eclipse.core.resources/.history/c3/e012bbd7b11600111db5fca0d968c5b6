@@ -1,0 +1,39 @@
+package Interrogation;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class TestCase {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver d=new ChromeDriver();
+		d.manage().window().maximize();
+		d.get("https://demowebshop.tricentis.com/");
+		Thread.sleep(2000);
+		String parentID=d.getWindowHandle();
+		System.out.println("ParentID:"+parentID);
+		d.findElement(By.linkText("Facebook")).click();
+		String C1=d.getWindowHandle();
+		System.out.println("C1:"+C1);
+		Thread.sleep(2000);
+		d.findElement(By.linkText("Twitter")).click();
+		String C2=d.getWindowHandle();
+		System.out.println("C2:"+C2);
+		Thread.sleep(2000);
+		Set<String> all=d.getWindowHandles();
+		  System.out.println("BOTH Parent and Child:"+all);
+		  all.remove(parentID);
+		 for(String string:all) {
+			  System.out.println(string);
+		  }
+		  Thread.sleep(2000);
+		  d.quit();
+		
+		
+
+	}
+
+}

@@ -1,0 +1,69 @@
+package com.orangehrm.seleniumiframework.requirement;
+
+import java.io.IOException;
+import java.time.Duration;
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
+
+import com.orangehrm.seleniumiframework.requirement.object_repository.ClickVacancy;
+import com.orangehrm.seleniumiframework.requirement.object_repository.LoginPage;
+import com.orangehrm.seleniumiframework.requirement.object_repository.addVacancy;
+import com.orangehrm.seleniumiframework.requirement.object_repository.addValuesInVacancy;
+import com.orangehrm.seleniumiframework.requirement.object_repository.dashboard;
+import com.orangehrm.seleniumiframework.requirement.object_repository.recruitment;
+import com.oranghrm.seleniumiframework.object_repository.AddEmployee;
+import com.oranghrm.seleniumiframework.object_repository.Dashboard;
+
+import com.oranghrm.seleniumiframework.object_repository.PIMpage;
+
+import GenericUtility.ActionsHelper;
+import GenericUtility.BaseClassTest3;
+import GenericUtility.ExcelUtility;
+
+public class CreateVaccancyTest extends BaseClassTest3 {
+	@Test
+	public void addVacancy() throws IOException {
+		    ActionsHelper ah=new ActionsHelper(d);
+//		    Actions act=new Actions(d);
+		    LoginPage lp=new LoginPage(d);
+		    dashboard db=new dashboard(d);
+		    recruitment r=new recruitment(d);
+		    ClickVacancy cv=new ClickVacancy(d);
+		    addVacancy av=new addVacancy(d);
+		    addValuesInVacancy avv=new addValuesInVacancy(d);
+		    ExcelUtility eu=new ExcelUtility();
+		    String filepath="/SeleniumUIFramework.OrangeHRM/src/test/resources/OrangeHrm_TestScriptData/OrangeHRM_Recrutiment_Vacancy_TestData/Vacancy.xlsx";
+		    eu.loadExcelFile(filepath, "Vacancy");
+		    db.setRecruit();
+		    r.setAdd();
+		    cv.setVacancy();
+		    av.addbtn();
+		    avv.setName(eu.getDataFromSingleCell(1, 1));
+		    ah.navigateDownDrop(avv.getJob(), 3, 10);
+		    avv.setDescription(eu.getDataFromSingleCell(1, 2));
+		    ah.scrollDownAutoSuggestion("t",avv.getManager(), 4, 1);
+		    avv.setPositions(eu.getDataFromSingleCell(1, 3));
+		    avv.setSave();
+//		    act.click(avv.getJob()).pause(3000).keyDown(Keys.DOWN).keyDown(Keys.DOWN).perform();
+//		    avv.setDescription("Hii");
+//		    act.sendKeys(avv.getManager(),"t").pause(Duration.ofSeconds(20)).keyDown(Keys.DOWN).keyDown(Keys.DOWN).keyDown(Keys.ENTER).perform();
+//		    avv.setPositions("15");
+//		    avv.setSave();
+//		    db.setLogoutdrop();
+		    
+		    
+
+		}
+
+		
+	}
+
+

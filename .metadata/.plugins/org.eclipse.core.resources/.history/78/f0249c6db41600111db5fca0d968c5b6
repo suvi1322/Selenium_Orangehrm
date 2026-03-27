@@ -1,0 +1,51 @@
+package Interrogation;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class TestCase {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver d=new ChromeDriver();
+		d.manage().window().maximize();
+		d.get("https://demowebshop.tricentis.com/");
+		Thread.sleep(2000);
+		String parentID=d.getWindowHandle();
+		System.out.println("ParentID:"+parentID);
+		d.findElement(By.linkText("Facebook")).click();
+//		String Child1=d.getWindowHandle();
+//		System.out.println("C1:"+Child1);
+		Thread.sleep(2000);
+		d.findElement(By.linkText("Twitter")).click();
+//		String Child2=d.getWindowHandle();
+//		System.out.println("C2:"+Child2);
+		Thread.sleep(2000);
+		Set<String> all=d.getWindowHandles();
+		System.out.println("BOTH Parent and Child:"+all);
+		String C1URL="https://www.facebook.com/nopCommerce";
+		Set<String> Url=d.getWindowHandles();
+		//verification of Currenturl
+		if(Url.equals(C1URL)){
+			System.out.println("The navigation is Successful!!"+C1URL);
+		}
+		String C2URL="https://twitter.com/nopCommerce";
+		Set<String> Url2=d.getWindowHandles();
+		//verification of Currenturl
+		if(Url2.equals(C2URL)){
+			System.out.println("The navigation is Successful!!"+C2URL);
+		}
+		all.remove(parentID);
+		for(String string:all) {
+			  System.out.println(string);
+		  }
+		  Thread.sleep(2000);
+		  d.quit();
+		
+		
+
+	}
+
+}

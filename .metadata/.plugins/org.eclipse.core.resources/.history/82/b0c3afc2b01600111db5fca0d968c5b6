@@ -1,0 +1,29 @@
+package Interrogation;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowHandles {
+
+	public static void main(String[] args) throws InterruptedException {
+	  WebDriver d=new ChromeDriver();
+	  d.manage().window().maximize();
+	  d.get("https://demoapps.qspiders.com/ui/browser?sublist=0");
+	  Thread.sleep(2000);
+	  //fetching the window ID of parent widow
+	  String parentID=d.getWindowHandle();
+	  System.out.println(parentID);
+	  //click on a tab to get child window popup
+	  d.findElement(By.xpath("//h2[.='Watches']/..//button")).click();
+	  Thread.sleep(2000);
+	  Set<String> all=d.getWindowHandles();
+	  System.out.println(all);
+	  all.remove(parentID);
+	  System.out.println(all);
+
+	}
+
+}

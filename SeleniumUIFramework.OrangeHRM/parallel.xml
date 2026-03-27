@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="classes" name="Suite">
+  <test thread-count="5" parallel="classes" name="Test">
+    <classes>
+      <class name="Task.TestCase6"/>
+      <class name="Task.TestCase5"/>
+      <class name="Task.TestCase4"/>
+      <class name="Task.TestCase3"/>
+      <class name="Task.TestCase2"/>
+      <class name="Task.TestCase1"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
